@@ -41,7 +41,7 @@ You can find the layout properties by clicking on **Layout -> Properties** in th
 
 This will open a context menu with settings to set special requirements for the layout to load and some HUD-related things like disabling the HUD vignette.
 
-![background_rightclick](https://user-images.githubusercontent.com/35544624/111088671-99c5df80-8528-11eb-884f-10308bb2231a.png)
+![background_rightclick](https://user-images.githubusercontent.com/35544624/119243369-41354300-bb66-11eb-9022-527eb5db6fd0.png)
 
 ### Element Properties
 Every element in your layout has its own properties. You can access these properties by **rightclicking** the element.<br>
@@ -55,7 +55,7 @@ By default, this is always the `top-left` orientation for all elements you've ad
 
 You can change the orientation of an element by rightclicking it and clicking on **Set Orientation**.
 
-![set_orientation](https://user-images.githubusercontent.com/35544624/111090381-d21cec00-852f-11eb-9e3d-52e72ae83895.png)
+![set_orientation](https://user-images.githubusercontent.com/35544624/119243370-41354300-bb66-11eb-92ff-a256fdec7a74.png)
 
 Your element will then be moved to the origin point of your choosen orientation, which shows you from where the element's position will be calculated.<br>
 It depends on its orientation how an element will act when resizing the window. You can easily **test this by resizing the editor window**.
@@ -73,7 +73,7 @@ You will not really recognize this until you need it.
 
 By rightclicking an element stack and clicking on the **Choose Layer** button, you will be able to choose between every element at the position of your mouse.
 
-![layers](https://user-images.githubusercontent.com/35544624/111090674-d4cc1100-8530-11eb-989a-0d0e96b08728.png)
+![layers](https://user-images.githubusercontent.com/35544624/119243395-9d986280-bb66-11eb-9e08-8c795ce28f4f.png)
 
 ## Shortcuts
 The Layout Editor has some very useful and well known shortcuts to quickly navigate through it.
