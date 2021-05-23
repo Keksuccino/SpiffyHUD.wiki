@@ -22,7 +22,7 @@ To add a new value to the mod, you need to register it to the `de.keksuccino.fan
 The two example values added in the code below will both show the current millisecond system time later.<br>
 The value gets updated every tick.
 
-```
+```java
 public static void registerDynamicValues() {
 
     DynamicValueRegistry r = DynamicValueRegistry.getInstance();
