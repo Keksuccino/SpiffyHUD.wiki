@@ -1,12 +1,16 @@
 ## About
 
-FancyHud contains some neat little tools for modders!<br>
+FancyHud contains some neat little tools for modders!
+
 The API allows you to add your own dynamic (session-specific) text values, new HUD elements and even vanilla-like HUD elements that will be part of every HUD by default.
 
-> **NOTE**: To use the API, you need to add FancyHud as library to your classpath.<br>
-You can download a deobfuscated (dev) version from CurseForge. [SOON - NOT AVAILABLE ATM]
+**It also allows you to get the current sizes and positions of vanilla HUD elements, which is extremely useful when trying to add support for FancyHud to other HUD mods.**
+
+> **NOTE**: To use the API, you need to add FancyHud and Konkrete as libraries to your classpath.<br>
+You can download deobfuscated (dev) versions from CurseForge. [SOON - NOT AVAILABLE ATM]
 
 ## Custom Dynamic Text Values
+
 Dynamic text values, aka. session-specific values, are placeholders you can put into text elements.<br>
 These placeholders get replaced with real values later, so it's possible to add, for example, a text element that always shows the current player health.
 
@@ -15,12 +19,16 @@ FancyHud already contains a lot of default values, but there's always more you c
 That's why FH has API tools to easily add your own dynamic text values via your own mod.
 
 ### Adding Values
+
 To add a new value to the mod, you need to register it to the `de.keksuccino.fancyhud.api.DynamicValueRegistry`.
 
 > **NOTE**: It doesn't really matter at what point you register values, but try to only register them at mod init.
 
 The two example values added in the code below will both show the current millisecond system time later.<br>
 The value gets updated every tick.
+
+<details>
+<summary><b>CLICK TO EXPAND EXAMPLE CODE</b></summary>
 
 ```java
 public static void registerDynamicValues() {
@@ -55,3 +63,235 @@ public static void registerDynamicValues() {
 
 }
 ```
+</details>
+
+## Custom HUD Elements [Non-Vanilla]
+
+One of the most powerful things you can do with the API is to add your very own HUD elements, internally known as **customization items** for non-vanilla elements.<br>
+These items can later be added like normal FancyHud elements (text, images, etc.).
+
+### Creating a new Item
+
+To create a new customization item, you should start with making a subclass of `de.keksuccino.fancyhud.api.item.CustomizationItem`.
+
+This is your actual item. It contains everything important for both the [layout editor](./Layout-Editor) and the real ingame HUD.
+
+The code example item below is a simple colored rectangle.<br>
+It's green by default and has properties to change it to red (can be toggled ingame).
+
+<details>
+<summary><b>CLICK TO EXPAND EXAMPLE CODE</b></summary>
+
+```java
+package de.keksuccino.fancyhud;
+
+import java.awt.Color;
+import java.util.HashMap;
+import java.util.Map;
+
+import com.mojang.blaze3d.matrix.MatrixStack;
+import com.mojang.blaze3d.systems.RenderSystem;
+
+import de.keksuccino.fancyhud.api.item.CustomizationItem;
+import de.keksuccino.fancyhud.api.item.CustomizationItemContainer;
+import de.keksuccino.fancyhud.api.item.CustomizationItemLayoutElement;
+import de.keksuccino.fancyhud.customization.helper.ui.content.FHContextMenu;
+import de.keksuccino.fancyhud.customization.helper.ui.popup.FHTextInputPopup;
+import de.keksuccino.konkrete.gui.content.AdvancedButton;
+import de.keksuccino.konkrete.gui.screens.popup.PopupHandler;
+import de.keksuccino.konkrete.properties.PropertiesSection;
+import net.minecraft.client.Minecraft;
+
+public class ExampleCustomizationItem extends CustomizationItem {
+
+	public boolean isRedColor = false;
+	public String label = null;
+	
+	public ExampleCustomizationItem(PropertiesSection props, CustomizationItemContainer container) {
+		super(props, container);
+		
+		//Check for the "redcolor" property to set the background color
+		String redC = props.getEntryValue("redcolor");
+		if ((redC != null) && redC.equalsIgnoreCase("true")) {
+			this.isRedColor = true;
+		}
+		
+		//Check for the "label" property to set our label string
+		this.label = props.getEntryValue("label");
+		
+	}
+
+	@Override
+	public void onInitEditor(CustomizationItemLayoutElement layoutElement, FHContextMenu rightclickContextMenu) {
+		
+		//Will add a separator at this position in the context menu (small line between entries)
+		rightclickContextMenu.addSeparator();
+		
+		//Adding a simple boolean switch button to the item's context menu to change the isRedColor variable
+		String buttonLabelString = "Red Color: §aOn";
+		if (!this.isRedColor) {
+			buttonLabelString = "Red Color: §cOff";
+		}
+		AdvancedButton toggleColorButton = new AdvancedButton(0, 0, 0, 0, buttonLabelString, (press) -> {
+			if (this.isRedColor) {
+				this.isRedColor = false;
+				((AdvancedButton)press).setMessage("Red Color: §cOff");
+			} else {
+				this.isRedColor = true;
+				((AdvancedButton)press).setMessage("Red Color: §aOn");
+			}
+		});
+		toggleColorButton.setDescription("This is a button tooltip.");
+		rightclickContextMenu.addContent(toggleColorButton);
+		
+		//Adding a button to change the value of the label variable.
+		//The button will open a popup to input the label.
+		AdvancedButton setLabelButton = new AdvancedButton(0, 0, 0, 0, "Set Label", (press) -> {
+			FHTextInputPopup p = new FHTextInputPopup(new Color(0, 0, 0, 0), "Set Label", null, 240, (callback) -> {
+				if (callback != null) {
+					this.label = callback;
+				}
+			});
+			if (this.label != null) {
+				p.setText(this.label);
+			}
+			PopupHandler.displayPopup(p);
+		});
+		setLabelButton.setDescription("This is another button tooltip.");
+		rightclickContextMenu.addContent(setLabelButton);
+		
+	}
+
+	@Override
+	public Map<String, String> getProperties() {
+		
+		Map<String, String> m = new HashMap<String, String>();
+		
+		//Save the isRedColor variable to the "redcolor" property
+		if (this.isRedColor) {
+			m.put("redcolor", "true");
+		}
+		
+		//Save the "label" variable to the "label" property
+		if (this.label != null) {
+			m.put("label", this.label);
+		}
+		
+		return m;
+		
+	}
+
+	//Here the item gets rendered to the HUD
+	@Override
+	public void render(MatrixStack matrix) {
+		
+		RenderSystem.enableBlend();
+		
+		//Setting the correct render color depending on the custom property variable
+		Color c = new Color(61, 235, 52, 100);
+		if (this.isRedColor) {
+			c = new Color(255, 0, 34, 100);
+		}
+		
+		//Rendering the item (simple colored rectangle)
+		fill(matrix, this.getPosX(), this.getPosY(), this.getPosX() + this.width, this.getPosY() + this.height, c.getRGB());
+		
+		//Rendering the label string if it's not null
+		if (this.label != null) {
+			drawString(matrix, Minecraft.getInstance().fontRenderer, this.label, this.getPosX() + 5, this.getPosY() + 5, Color.WHITE.getRGB());
+		}
+		
+		RenderSystem.disableBlend();
+		
+	}
+
+}
+
+```
+</details>
+
+### Adding the Item
+
+Now you have your `CustomizationItem`, but that's not enough to add it to the mod.
+
+You need one more subclass. Create a subclass of `de.keksuccino.fancyhud.api.item.CustomizationItemContainer`.<br>
+This container's main purpose is to create instances of your new item and to give the item a unique ID and a display name.
+
+<details>
+<summary><b>CLICK TO EXPAND EXAMPLE CODE</b></summary>
+
+```java
+package de.keksuccino.fancyhud;
+
+import de.keksuccino.fancyhud.api.item.CustomizationItem;
+import de.keksuccino.fancyhud.api.item.CustomizationItemContainer;
+import de.keksuccino.konkrete.properties.PropertiesSection;
+
+public class ExampleCustomizationItemContainer extends CustomizationItemContainer {
+
+	public ExampleCustomizationItemContainer() {
+		//First argument is the unique item identifier and the second one is the display name you see in the editor later.
+		super("keksuccino.some.example.item", "Example Item");
+	}
+
+	//Called when the button to create a new instance of this item is pressed in the editor.
+	//This is a blank/not customized instance.
+	@Override
+	public CustomizationItem createNew() {
+		
+		//Here you need to create and return a default instance of your item with every important value set, so it can be rendered.
+		PropertiesSection emptyProps = new PropertiesSection("customization");
+		ExampleCustomizationItem i = new ExampleCustomizationItem(emptyProps, this);
+		i.width = 60;
+		i.height = 60;
+		i.label = "Default Label";
+		
+		return i;
+		
+	}
+
+	//This is used to create the customized instances of items you see in the real/final HUD.
+	@Override
+	public CustomizationItem constructWithProperties(PropertiesSection properties) {
+		
+		//Here you're returning a new instance of your item that you've created earlier.
+		return new ExampleCustomizationItem(properties, this);
+		
+	}
+
+}
+
+```
+</details>
+
+Now you can register your new item to the mod by using the `de.keksuccino.fancyhud.api.item.CustomizationItemRegistry`.
+
+It's recommended to register the item using Konkrete's PostLoadingEvent system, because registering it too early could cause problems.
+
+<details>
+<summary><b>CLICK TO EXPAND EXAMPLE CODE</b></summary>
+
+```java
+//Constructor of your mod's main class
+public ExampleMod() {
+
+    Konkrete.addPostLoadingEvent("examplemodid", this::onClientSetup);
+
+}
+
+//Method with everything you want to load and initialize in the post mod loading phase
+private void onClientSetup() {
+
+    //Here you're registering your item container to the CustomizationItemRegistry
+    CustomizationItemRegistry.getInstance().register(new ExampleCustomizationItemContainer());
+
+}
+```
+</details>
+
+Now you have your own customization item added to FancyHud!
+
+![custom_customization_item_1](https://user-images.githubusercontent.com/35544624/119274916-93cc3900-bc12-11eb-8568-26391c67dbd5.png)
+
+## Custom Vanilla-Like HUD Elements
+-- WIP --
