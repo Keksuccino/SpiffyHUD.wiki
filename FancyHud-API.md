@@ -67,7 +67,7 @@ public static void registerDynamicValues() {
 
 ## Custom HUD Elements [Non-Vanilla]
 
-One of the most powerful things you can do with the API is to add your very own HUD elements, internally known as **customization items** for non-vanilla elements.<br>
+One of the most powerful things you can do with the API is adding your very own HUD elements, internally known as **customization items** for non-vanilla elements.<br>
 These items can later be added like normal FancyHud elements (text, images, etc.).
 
 ### Creating a new Item
@@ -296,3 +296,76 @@ Now you have your own customization item added to FancyHud!
 
 ## Custom Vanilla-Like HUD Elements
 -- WIP --
+
+Vanilla-like HUD elements will be part of the HUD by default, just like every other vanilla HUD element.<br>
+No active layout is needed to show them.
+
+The process for adding vanilla-like HUD elements has some things in common with adding normal HUD elements, but it's mostly different and should be seen as different process. This will prevent you from getting confused between adding vanilla-like elements and customization items.
+
+> **NOTE**: Only vanilla-like elements are internally called "HUD elements", to separate them better from normal customization items.
+
+> **NOTE**: You can use the following process to create "dummy" elements for your own HUD mod and only get the current size, position, etc. from it and sync it with your HUD code. That way you don't need to copy your whole code to the FancyMenu extension.
+
+### Creating the HUD Element
+
+The first thing you should do is creating a subclass of `de.keksuccino.fancyhud.customization.rendering.ingamehud.hudelements.IngameHudElement`.
+
+Other than the `CustomizationItem`, the `IngameHudElement` will only render your element and will not handle properties and other editor-related stuff.<br>
+That's mainly because, other than customization items, there's only one single instance of your HUD element.<br>
+No new instance will be created when resizing the window and when doing other updates to the HUD, only it's position and other values will be updated.
+
+<details>
+<summary><b>CLICK TO EXPAND EXAMPLE CODE</b></summary>
+
+```java
+package de.keksuccino.fancyhud;
+
+import java.awt.Color;
+
+import com.mojang.blaze3d.matrix.MatrixStack;
+import com.mojang.blaze3d.systems.RenderSystem;
+
+import de.keksuccino.fancyhud.customization.rendering.ingamehud.CustomizableIngameGui;
+import de.keksuccino.fancyhud.customization.rendering.ingamehud.hudelements.IngameHudElement;
+import net.minecraft.client.Minecraft;
+
+public class ExampleCustomVanillaElement extends IngameHudElement {
+
+	//A custom property variable that can be customized
+	public boolean isRedColor = false;
+	
+	public ExampleCustomVanillaElement() {
+		//Casting the ingameGUI to it's real class should always work, but if you get a cast exception,
+		//you're probably trying to register elements way too early.
+		super((CustomizableIngameGui) Minecraft.getInstance().ingameGUI);
+	}
+
+	@Override
+	public void render(MatrixStack matrix, int scaledWidth, int scaledHeight, float partialTicks) {
+		
+		//Add this. Important for being able to hide the element via customizations.
+		if (this.visible) {
+			
+			RenderSystem.enableBlend();
+			
+			//Setting the correct render color depending on the custom property variable
+			Color c = new Color(61, 235, 52, 100);
+			if (this.isRedColor) {
+				c = new Color(255, 0, 34, 100);
+			}
+			
+			//Rendering the element (simple colored rectangle)
+			fill(matrix, this.x, this.y, this.x + 50, this.y + 50, c.getRGB());
+			
+			RenderSystem.disableBlend();
+			
+		}
+		
+	}
+
+}
+
+```
+</details>
+
+
