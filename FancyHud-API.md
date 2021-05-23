@@ -513,7 +513,7 @@ This element will now be part of the HUD by default and can be customized in the
 
 ## Getting Values of Vanilla Elements
 
-You can get values like the current position size and other things from vanilla elements.
+You can get values like the current position, size and other things from vanilla elements.
 
 This is useful when your mod is overriding a vanilla element, like the health bar.<br>
 Overridden elements will no longer be customizable by FancyHud, that's why you may want to add support for it on your own.
