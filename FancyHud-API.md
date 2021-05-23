@@ -2,7 +2,7 @@
 
 FancyHud contains some neat little tools for modders!
 
-The API allows you to add your own dynamic (session-specific) text values, new HUD elements and even vanilla-like HUD elements that will be part of every HUD by default.
+The API allows you to add your own dynamic (session-specific) text values, new HUD elements and even vanilla-like HUD elements that will be part of the HUD by default.
 
 **It also allows you to get the current sizes and positions of vanilla HUD elements, which is extremely useful when trying to add support for FancyHud to other HUD mods.**
 
