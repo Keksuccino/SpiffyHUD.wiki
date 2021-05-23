@@ -295,7 +295,6 @@ Now you have your own customization item added to FancyHud!
 ![custom_customization_item_1](https://user-images.githubusercontent.com/35544624/119274916-93cc3900-bc12-11eb-8568-26391c67dbd5.png)
 
 ## Custom Vanilla-Like HUD Elements
--- WIP --
 
 Vanilla-like HUD elements will be part of the HUD by default, just like every other vanilla HUD element.<br>
 No active layout is needed to show them.
@@ -483,4 +482,33 @@ public class ExampleCustomVanillaElementContainer extends HudElementContainer {
 
 ### Adding the Element
 
-The last step is to 
+The last step is to add your `HudElementContainer` to the mod by using the `de.keksuccino.fancyhud.api.hud.HudElementRegistry`.
+
+Same as for registering a `CustomizationItemContainer`, this should be done via Konkrete's PostLoadingEvent system, because registering elements too early can cause problems.
+
+<details>
+<summary><b>CLICK TO EXPAND EXAMPLE CODE</b></summary>
+
+```java
+//Constructor of your mod's main class
+public ExampleMod() {
+
+    Konkrete.addPostLoadingEvent("examplemodid", this::onClientSetup);
+
+}
+
+//Method with everything you want to load and initialize in the post mod loading phase
+private void onClientSetup() {
+
+    //Here you're registering your element container to the HudElementRegistry
+    HudElementRegistry.getInstance().register(new ExampleCustomVanillaElementContainer());
+
+}
+```
+</details>
+
+This element will now be part of the HUD by default and can be customized in the editor!
+
+## Getting Current Values of Vanilla Elements
+
+-- WIP --
