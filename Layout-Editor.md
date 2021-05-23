@@ -6,7 +6,7 @@ It imitates its big editor siblings in many ways like shortcuts and menu design.
 ![1](https://user-images.githubusercontent.com/35544624/119243026-8ad05e80-bb63-11eb-9574-c19d893d4e2c.png)
 
 ## Where to find the Editor
-You can find the Layout Editor in the [Customization Helper](./20x-Customization-Helper#bkmrk-layouts) menu bar.
+You can find the Layout Editor in the [Customization Helper](./Customization-Helper) menu bar.
 
 ## Using the Editor
 Using the Layout Editor is just as simple as using Paint!
