@@ -77,7 +77,8 @@ To create a new customization item, you should start with making a subclass of `
 This is your actual item. It contains everything important for both the [layout editor](./Layout-Editor) and the real ingame HUD.
 
 The code example item below is a simple colored rectangle.<br>
-It's green by default and has properties to change it to red (can be toggled ingame).
+It's green by default and has properties to change it to red (can be toggled ingame).<br>
+It also has a changeable label to show how user text inputs can be handled.
 
 <details>
 <summary><b>CLICK TO EXPAND EXAMPLE CODE</b></summary>
