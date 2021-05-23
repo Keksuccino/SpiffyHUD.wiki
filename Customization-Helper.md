@@ -25,6 +25,8 @@ The **Ingame HUD** tab contains everything to create and manage layouts for the 
 This option allows you to create and manage [layouts](./20x-fancymenu-slang#bkmrk-layout) for the current menu.<br>
 With layouts, you can completely customize the look and feel of your HUD.
 
+Clicking on **New** or **Edit** will open the [Layout Editor](./Layout-Editor).
+
 ![layouts](https://user-images.githubusercontent.com/35544624/119243635-e3562a80-bb68-11eb-9167-6b06d7950597.png)
 
 ## Tools
