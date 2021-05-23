@@ -11,7 +11,7 @@ You can download deobfuscated (dev) versions from CurseForge. [SOON - NOT AVAILA
 
 ## Custom Dynamic Text Values
 
-Dynamic text values, aka. session-specific values, are placeholders you can put into text elements.<br>
+Dynamic text values (aka. session-specific values) are placeholders you can put into text elements.<br>
 These placeholders get replaced with real values later, so it's possible to add, for example, a text element that always shows the current player health.
 
 FancyHud already contains a lot of default values, but there's always more you can do with it, right?
