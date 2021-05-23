@@ -65,6 +65,8 @@ public static void registerDynamicValues() {
 ```
 </details>
 
+![custom_dynamic_values_1](https://user-images.githubusercontent.com/35544624/119274914-9333a280-bc12-11eb-8957-58db17d325c8.png)
+
 ## Custom HUD Elements [Non-Vanilla]
 
 One of the most powerful things you can do with the API is adding your very own HUD elements, internally known as **customization items** for non-vanilla elements.<br>
