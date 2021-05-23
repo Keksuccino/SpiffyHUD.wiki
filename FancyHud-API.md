@@ -50,14 +50,14 @@ public static void registerDynamicValues() {
 
         //This is the actual content of your value. This is called every render tick to update the value.
         //In this example, the value will always show the system's current millisecond time.
-        return "MS" + System.currentTimeMillis();
+        return "" + System.currentTimeMillis();
 
     });
 
     //Registering another value.
     r.registerValue("anotherid", "Another Cool Value", valueCategory, (v) -> {
 
-        return "BETTER_MS" + System.currentTimeMillis();
+        return "" + System.currentTimeMillis();
 
     });
 
