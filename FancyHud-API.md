@@ -509,6 +509,25 @@ private void onClientSetup() {
 
 This element will now be part of the HUD by default and can be customized in the editor!
 
-## Getting Current Values of Vanilla Elements
+## Getting Values of Vanilla Elements
 
--- WIP --
+You can get values like the current position size and other things from vanilla elements.
+
+This is useful when your mod is overriding a vanilla element, like the health bar.<br>
+Overridden elements will no longer be customizable by FancyHud, that's why you may want to add support for it on your own.
+
+That way, you can, for example, sync the current position of the overridden element with your custom one.<br>
+Then the position of your custom element will change when the end-user changes the position of the vanilla element.
+
+You can get all vanilla HUD elements by using `de.keksuccino.fancyhud.api.IngameHud`.
+
+```java
+//Will get the currently active GUI instance (there are different ones for the editor and the real HUD)
+IngameHud.getInstance().getGui();
+			
+//This, for example, will get the current position of the armor bar
+int i = IngameHud.getInstance().getArmorBar().x;
+			
+//This will get a property value of the crosshair
+boolean b = IngameHud.getInstance().getCrosshair().invertCrosshairColors;
+```
