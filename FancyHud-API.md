@@ -7,7 +7,8 @@ The API allows you to add your own dynamic (session-specific) text values, new H
 **It also allows you to get the current sizes and positions of vanilla HUD elements, which is extremely useful when trying to add support for FancyHud to other HUD mods.**
 
 > **NOTE**: To use the API, you need to add FancyHud and Konkrete as libraries to your classpath.<br>
-You can download deobfuscated (dev) versions from CurseForge. Just click on the normal download and download the additional file, starting with `dev_`.
+You can download deobfuscated (dev) versions from CurseForge.
+Just click on the normal download and download the additional file, starting with `dev_`.
 
 ## Custom Dynamic Text Values
 
