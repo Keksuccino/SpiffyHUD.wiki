@@ -8,7 +8,7 @@ The API allows you to add your own dynamic (session-specific) text values, new H
 
 > **NOTE**: To use the API, you need to add FancyHud and Konkrete as libraries to your classpath.<br>
 You can download deobfuscated (dev) versions from CurseForge.<br>
-Just click on the normal download and download the additional file, starting with `dev_`.
+Just click on the normal download and download the additional file starting with `dev_`.
 
 ## Custom Dynamic Text Values
 
