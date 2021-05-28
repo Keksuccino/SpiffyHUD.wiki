@@ -83,4 +83,4 @@ All important steps are now done and your slideshow is finished! It should now c
 
 To load your new or edited slideshow into FancyHud, just press the [Reload](./customization-helper#the-reload-button) button to reload your slideshows.
 
-Now you can use your slideshow in the [Layout Editor](./layout-editor) as element and as menu background!<br>
+Now you can add your slideshow to the HUD via the [Layout Editor](./layout-editor)!<br>
