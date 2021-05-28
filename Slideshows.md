@@ -8,14 +8,14 @@ FancyHud allows you to make your own slideshows and display them in the HUD.
 
 Every slideshow has to be in its own folder **inside** the slideshows directory located at `.minecraft/config/fancyhud/slideshows/`.
 
-![1](https://user-images.githubusercontent.com/35544624/105209961-b823e600-5b4a-11eb-8ed2-1016d3b05815.png)
+![slide_1](https://user-images.githubusercontent.com/35544624/120015460-a57f5900-bfe3-11eb-947a-0c501fa99f3d.png)
 
 To make an slideshow getting recognized as this by the system, it needs to have a properties file located in its home directory.<br>
 So if you've named your slideshow folder "myslideshow" (this is your slideshow home directory), the properties file should be located at `.minecraft/config/fancyhud/slideshows/myslideshow/slideshow.properties`.<br>
 **This file always need to be named `slideshow.properties`!**<br>
 For now, only create the **empty** properties file and move on to the next step.
 
-![2](https://user-images.githubusercontent.com/35544624/105210016-cbcf4c80-5b4a-11eb-84ad-9aa735340287.png)
+![slide_2](https://user-images.githubusercontent.com/35544624/120015464-a617ef80-bfe3-11eb-8a72-a75b2e1f656c.png)
 
 ## Adding Images
 Sure, the most important part of a slideshow is..well..the images of the slideshow, so it isn't just a cool looking folder.
@@ -23,14 +23,14 @@ Sure, the most important part of a slideshow is..well..the images of the slidesh
 All images of your slideshow go to an extra folder **inside** the **home directory** of your slideshow.<br>
 This folder **have to** be named `images`.
 
-![3](https://user-images.githubusercontent.com/35544624/105210833-d9d19d00-5b4b-11eb-8ae7-528ad156e27a.png)
+![slide_3](https://user-images.githubusercontent.com/35544624/120015467-a6b08600-bfe3-11eb-9a41-ebb330b16714.png)
 
 Now place all your slideshow images in the `images` folder.<br>
 
 > **NOTE**: It is very recommended to name your images just by numbers (e.g. `01.jpg`, `02.jpg`, etc.), because otherwise they could be ordered wrongly by the system.<br>
 In my example, `01.jpg` would be displayed first and `02.jpg` after.
 
-![4](https://user-images.githubusercontent.com/35544624/105211270-58c6d580-5b4c-11eb-851c-46aa31edcdb7.png)
+![slide_4](https://user-images.githubusercontent.com/35544624/120015470-a6b08600-bfe3-11eb-99b4-06aa6014ead9.png)
 
 ## Filling the Properties File
 Yes, images are a very important part for your slideshow, but now comes the **really** most important part.
