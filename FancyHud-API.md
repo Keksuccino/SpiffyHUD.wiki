@@ -337,9 +337,8 @@ public class ExampleCustomVanillaElement extends IngameHudElement {
 	public boolean isRedColor = false;
 	
 	public ExampleCustomVanillaElement() {
-		//Casting the ingameGUI to it's real class should always work, but if you get a cast exception,
-		//you're probably trying to register elements way too early.
-		super((CustomizableIngameGui) Minecraft.getInstance().ingameGUI);
+                //Use de.keksuccino.fancyhud.api.IngameHud to get the CustomizableIngameGui instance.
+		super(IngameHud.getInstance().getGui());
 	}
 
 	@Override
