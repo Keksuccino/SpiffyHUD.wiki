@@ -27,8 +27,8 @@ This folder **have to** be named `images`.
 
 Now place all your slideshow images in the `images` folder.<br>
 
-> **NOTE**: It is very recommended to name your images just by numbers (e.g. `01.png`, `02.png`, etc.), because otherwise they could be ordered wrongly by the system.<br>
-In my example, `01.png` would be displayed first and `02.png` after.
+> **NOTE**: It is very recommended to name your images just by numbers (e.g. `01.jpg`, `02.jpg`, etc.), because otherwise they could be ordered wrongly by the system.<br>
+In my example, `01.jpg` would be displayed first and `02.jpg` after.
 
 ![4](https://user-images.githubusercontent.com/35544624/105211270-58c6d580-5b4c-11eb-851c-46aa31edcdb7.png)
 
