@@ -79,7 +79,7 @@ This value is a speed multiplicator. For example, `1.0` is default speed, `2.0` 
 Negative values are not supported, use decimal values to slow the speed.
 
 ## Using the Slideshow
-All important steps are now done and your slideshow is finished! It should now contain a `properties.txt` file with informations inside and an `images` folder with all your slideshow images.
+All important steps are now done and your slideshow is finished! It should now contain a `slideshow.properties` file with informations inside and an `images` folder with all your slideshow images.
 
 To load your new or edited slideshow into FancyHud, just press the [Reload](./customization-helper#the-reload-button) button to reload your slideshows.
 
