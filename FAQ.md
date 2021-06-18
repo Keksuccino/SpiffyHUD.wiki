@@ -33,6 +33,13 @@ This also includes overridden elements. So if a mod is overriding, for example, 
 
 Mod developers need to add support for FancyHud by themselfs, it's not possible to add support for them on FancyHud's end.
 
+### How can I make my mod compatible with or add extensions to FancyHud?
+Your mod isn't compatible with FancyHud? Or you want to make an extension to add more features?<br>
+No problem, that's what the [FancyHud API](./FancyHud-API) is for!
+
+For adding support to existing mods that override or extend vanilla elements like the health bar, the easiest way is to [get the positions of FancyHud's vanilla HUD elements](./FancyHud-API#getting-values-of-vanilla-elements) and just set them to your own element.<br>
+That way, you have at least added position customization support!
+
 ### The mod is crashing my game! What's wrong?
 I'm sorry to hear that! I always try to make my mods as stable as possible, but if you encounter an error or crash, please [open a bug report ticket](https://github.com/Keksuccino/FancyHud/issues) with detailed informations about what happened and I will give my best to help you and fix the bug!
 
