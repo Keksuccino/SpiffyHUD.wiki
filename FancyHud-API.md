@@ -10,14 +10,14 @@ The API allows you to add your own dynamic (session-specific) text values, new H
 You can download deobfuscated (dev) versions from CurseForge.<br>
 Just click on the normal download and download the additional file starting with `dev_`.
 
-## Custom Dynamic Text Values
+## Custom Placeholder Text Values
 
-Dynamic text values (aka. session-specific values) are placeholders you can put into text elements.<br>
+Placeholder text values (aka. dynamic text values) are placeholders you can put into text elements.<br>
 These placeholders get replaced with real values later, so it's possible to add, for example, a text element that always shows the current player health.
 
 FancyHud already contains a lot of default values, but there's always more you can do with it, right?
 
-That's why FH has API tools to easily add your own dynamic text values via your own mod.
+That's why FH has API tools to easily add your own placeholders via your own mod.
 
 ### Adding Values
 
