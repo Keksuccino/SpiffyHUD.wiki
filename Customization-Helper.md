@@ -1,6 +1,6 @@
 ## About
 Maybe you've already discovered the weird button in the **bottom-left corner of your pause menu**.<br>
-This is the Customization Helper. It contains everything you need to customize your menus.
+This is the Customization Helper. It contains everything you need to customize your HUD.
 
 ![cus_helper_btn](https://user-images.githubusercontent.com/35544624/119243001-3af19780-bb63-11eb-929d-2b20d24ba18e.png)
 
