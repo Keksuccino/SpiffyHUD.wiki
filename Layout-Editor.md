@@ -51,9 +51,9 @@ Not all types of elements have the same properties.
 
 ## Understanding Element Orientations
 Every element in your layout has an orientation.<br>
-By default, this is always the `top-left` orientation for all elements you've added to a layout and always the `original` orientation for vanilla (and mod) buttons that were already part of the menu.
+By default, this is always the `top-left` orientation for all elements you've added to a layout and different orientations (depending on the element) for vanilla elements that were already part of the HUD.
 
-You can change the orientation of an element by rightclicking it and clicking on **Set Orientation**.
+You can change the orientation of an element by right-clicking it and clicking on **Set Orientation**.
 
 ![set_orientation](https://user-images.githubusercontent.com/35544624/119243370-41354300-bb66-11eb-92ff-a256fdec7a74.png)
 
