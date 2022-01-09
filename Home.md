@@ -1,6 +1,6 @@
 ## Getting started
 
-First things first, thank you for trying out FancyHud!
+First things first, thank you for trying out Spiffy HUD!
 
 - The first thing you should take a look at is the [Customization Helper](./Customization-Helper). This is where you can create and manage your layouts.
 <br><br>
