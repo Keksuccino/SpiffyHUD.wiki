@@ -1,5 +1,3 @@
-# WIP! WIP! WIP! WIP! WIP! WIP! WIP! WIP! WIP! WIP! WIP! WIP! WIP! WIP! WIP!
-
 # 0. About
 The Spiffy HUD API allows you to add your own custom text placeholders via an extension mod, so you can use them in text elements.
 
@@ -167,16 +165,16 @@ import de.keksuccino.spiffyhud.api.placeholder.PlaceholderTextRegistry;
 @Mod("modid")
 public class ExampleModMainClass {
 	
-	public ExampleModMainClass() {
-		try {
+   public ExampleModMainClass() {
+      try {
 			
-            //Register your PlaceholderTextContainer to the PlaceholderTextRegistry at mod init.
+         //Register your PlaceholderTextContainer to the PlaceholderTextRegistry at mod init.
             PlaceholderTextRegistry.registerPlaceholder(new ExamplePlaceholderTextContainer());
 	    	
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-	}
+      } catch (Exception e) {
+         e.printStackTrace();
+      }
+   }
 
 }
 ```
