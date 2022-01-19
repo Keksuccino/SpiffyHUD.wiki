@@ -5,13 +5,13 @@ The Spiffy HUD API allows you to add your own custom elements via an extension m
 To prepare your workspace for the Spiffy HUD API, please take a look at the [Prepare Workspace](./%5BAPI%5D-Prepare-Workspace) wiki page.
 
 # 2. Adding New Elements
-Every custom element (or **item**, as elements are called internally) needs to be wrapped into a [CustomizationItemContainer](https://github.com/Keksuccino/FancyMenu/blob/forge-1.17/src/main/java/de/keksuccino/fancymenu/api/item/CustomizationItemContainer.java).<br>
-This container needs to be registered to the [CustomizationItemRegistry](https://github.com/Keksuccino/FancyMenu/blob/forge-1.17/src/main/java/de/keksuccino/fancymenu/api/item/CustomizationItemRegistry.java) on mod init.
+Every custom element (or **item**, as elements are called internally) needs to be wrapped into a [CustomizationItemContainer](https://github.com/Keksuccino/Spiffy-HUD/blob/forge-1.18/src/main/java/de/keksuccino/spiffyhud/api/item/v2/CustomizationItemContainer.java).<br>
+This container needs to be registered to the [CustomizationItemRegistry](https://github.com/Keksuccino/Spiffy-HUD/blob/forge-1.18/src/main/java/de/keksuccino/spiffyhud/api/item/v2/CustomizationItemRegistry.java) on mod init.
 
 ## 2.1. Creating the Item
-The actual class of items is [CustomizationItem](https://github.com/Keksuccino/FancyMenu/blob/forge-1.17/src/main/java/de/keksuccino/fancymenu/api/item/CustomizationItem.java). This class is the item body which renders it and stores all of its properties.
+The actual class of items is [CustomizationItem](https://github.com/Keksuccino/Spiffy-HUD/blob/forge-1.18/src/main/java/de/keksuccino/spiffyhud/api/item/v2/CustomizationItem.java). This class is the item body which renders it and stores all of its properties.
 
-Create a new subclass of [CustomizationItem](https://github.com/Keksuccino/FancyMenu/blob/forge-1.17/src/main/java/de/keksuccino/fancymenu/api/item/CustomizationItem.java) for your item and give it a fitting name.<br>
+Create a new subclass of [CustomizationItem](https://github.com/Keksuccino/Spiffy-HUD/blob/forge-1.18/src/main/java/de/keksuccino/spiffyhud/api/item/v2/CustomizationItem.java) for your item and give it a fitting name.<br>
 In this case, I will name my example item class `ExampleCustomizationItem`.
 
 There are two important things in this class.
@@ -79,7 +79,7 @@ public void render(PoseStack matrix, Screen menu) throws IOException {
 ```
 
 ### 2.1.3. Full Example
-Here is a full working [CustomizationItem](https://github.com/Keksuccino/FancyMenu/blob/forge-1.17/src/main/java/de/keksuccino/fancymenu/api/item/CustomizationItem.java) example.
+Here is a full working [CustomizationItem](https://github.com/Keksuccino/Spiffy-HUD/blob/forge-1.18/src/main/java/de/keksuccino/spiffyhud/api/item/v2/CustomizationItem.java) example.
 
 ```java
 package de.keksuccino.spiffyhud.api.item.example;
@@ -168,10 +168,10 @@ public class ExampleCustomizationItem extends CustomizationItem {
 ```
 
 ## 2.2. Creating the Editor Element
-[LayoutEditorElement](https://github.com/Keksuccino/FancyMenu/blob/forge-1.17/src/main/java/de/keksuccino/fancymenu/api/item/LayoutEditorElement.java)s contain everything that's important for your item when in the [layout editor](./Layout-Editor).<br>
+[LayoutEditorElement](https://github.com/Keksuccino/Spiffy-HUD/blob/forge-1.18/src/main/java/de/keksuccino/spiffyhud/api/item/v2/LayoutEditorElement.java)s contain everything that's important for your item when in the [layout editor](./Layout-Editor).<br>
 This includes all UI parts related to your item, like the **context menu when right-clicking an item** in the editor.
 
-Create a new subclass of [LayoutEditorElement](https://github.com/Keksuccino/FancyMenu/blob/forge-1.17/src/main/java/de/keksuccino/fancymenu/api/item/LayoutEditorElement.java) for your item and give it a fitting name.<br>
+Create a new subclass of [LayoutEditorElement](https://github.com/Keksuccino/Spiffy-HUD/blob/forge-1.18/src/main/java/de/keksuccino/spiffyhud/api/item/v2/LayoutEditorElement.java) for your item and give it a fitting name.<br>
 In this case, I will name my example editor element class `ExampleLayoutEditorElement`.
 
 There are two important methods in this class that need your attention.
@@ -184,7 +184,7 @@ This context menu already contains all the default stuff like setting the orient
 
 If you now want to make it possible to edit your own custom values of your item here, you need to add new entries to said context menu and link them to your item.
 
-The `object` field of the editor element class is your actual [CustomizationItem](https://github.com/Keksuccino/FancyMenu/blob/forge-1.17/src/main/java/de/keksuccino/fancymenu/api/item/CustomizationItem.java) instance, just cast it to your item subclass (`ExampleCustomizationItem` in this case) to use its custom fields and methods.
+The `object` field of the editor element class is your actual [CustomizationItem](https://github.com/Keksuccino/Spiffy-HUD/blob/forge-1.18/src/main/java/de/keksuccino/spiffyhud/api/item/v2/CustomizationItem.java) instance, just cast it to your item subclass (`ExampleCustomizationItem` in this case) to use its custom fields and methods.
 
 ```java
 @Override
@@ -248,25 +248,25 @@ public SimplePropertiesSection serializeItem() {
 ```
 
 ### 2.2.3. Full Example
-Here is a full working [LayoutEditorElement](https://github.com/Keksuccino/FancyMenu/blob/forge-1.17/src/main/java/de/keksuccino/fancymenu/api/item/LayoutEditorElement.java) example.
+Here is a full working [LayoutEditorElement](https://github.com/Keksuccino/Spiffy-HUD/blob/forge-1.18/src/main/java/de/keksuccino/spiffyhud/api/item/v2/LayoutEditorElement.java) example.
 
 ```java
-package de.keksuccino.fancymenu.api.item.example;
+package de.keksuccino.spiffyhud.api.item.v2.example;
 
-import de.keksuccino.fancymenu.api.item.LayoutEditorElement;
-import de.keksuccino.fancymenu.menu.fancy.helper.DynamicValueInputPopup;
-import de.keksuccino.fancymenu.menu.fancy.helper.layoutcreator.LayoutEditorScreen;
-import de.keksuccino.fancymenu.menu.fancy.helper.ui.popup.FMTextInputPopup;
 import de.keksuccino.konkrete.gui.content.AdvancedButton;
 import de.keksuccino.konkrete.gui.screens.popup.PopupHandler;
 import de.keksuccino.konkrete.rendering.RenderUtils;
+import de.keksuccino.spiffyhud.api.item.v2.LayoutEditorElement;
+import de.keksuccino.spiffyhud.customization.helper.editor.LayoutEditorScreen;
+import de.keksuccino.spiffyhud.customization.helper.ui.popup.DynamicValueInputPopup;
+import de.keksuccino.spiffyhud.customization.helper.ui.popup.FHTextInputPopup;
 
 import java.awt.*;
 
 public class ExampleLayoutEditorElement extends LayoutEditorElement {
 
     public ExampleLayoutEditorElement(ExampleCustomizationItemContainer parentContainer, ExampleCustomizationItem customizationItemInstance, LayoutEditorScreen handler) {
-        super(parentContainer, customizationItemInstance, true, handler, true);
+        super(parentContainer, customizationItemInstance, true, handler);
     }
 
     @Override
@@ -282,7 +282,7 @@ public class ExampleLayoutEditorElement extends LayoutEditorElement {
         //This button will be part of the right-click context menu of the element and is uses to change the background color value of the item.
         AdvancedButton backgroundColorButton = new AdvancedButton(0, 0, 0, 0, "Background Color", (press) -> {
             //This is the basic input popup for text content, used in many parts of FancyMenu.
-            FMTextInputPopup pop = new FMTextInputPopup(new Color(0, 0, 0, 0), "Background Color HEX", null, 240, (callback) -> {
+            FHTextInputPopup pop = new FHTextInputPopup(new Color(0, 0, 0, 0), "Background Color HEX", null, 240, (callback) -> {
                 //The callback of popups will be null, when pressing ESC in it to force-close it.
                 if (callback != null) {
                     if (!callback.equals(i.backgroundColorString)) {
@@ -349,10 +349,10 @@ public class ExampleLayoutEditorElement extends LayoutEditorElement {
 ```
 
 ## 2.3. Creating the Container
-The last class we need for our item is a subclass of [CustomizationItemContainer](https://github.com/Keksuccino/FancyMenu/blob/forge-1.17/src/main/java/de/keksuccino/fancymenu/api/item/CustomizationItemContainer.java).<br>
-This container is basically an instance builder for [CustomizationItem](https://github.com/Keksuccino/FancyMenu/blob/forge-1.17/src/main/java/de/keksuccino/fancymenu/api/item/CustomizationItem.java)s and [LayoutEditorElement](https://github.com/Keksuccino/FancyMenu/blob/forge-1.17/src/main/java/de/keksuccino/fancymenu/api/item/LayoutEditorElement.java)s.
+The last class we need for our item is a subclass of [CustomizationItemContainer](https://github.com/Keksuccino/Spiffy-HUD/blob/forge-1.18/src/main/java/de/keksuccino/spiffyhud/api/item/v2/CustomizationItemContainer.java).<br>
+This container is basically an instance builder for [CustomizationItem](https://github.com/Keksuccino/Spiffy-HUD/blob/forge-1.18/src/main/java/de/keksuccino/spiffyhud/api/item/v2/CustomizationItem.java)s and [LayoutEditorElement](https://github.com/Keksuccino/Spiffy-HUD/blob/forge-1.18/src/main/java/de/keksuccino/spiffyhud/api/item/v2/LayoutEditorElement.java)s.
 
-Create a new subclass of [CustomizationItemContainer](https://github.com/Keksuccino/FancyMenu/blob/forge-1.17/src/main/java/de/keksuccino/fancymenu/api/item/CustomizationItemContainer.java) for your item and give it a fitting name.<br>
+Create a new subclass of [CustomizationItemContainer](https://github.com/Keksuccino/Spiffy-HUD/blob/forge-1.18/src/main/java/de/keksuccino/spiffyhud/api/item/v2/CustomizationItemContainer.java) for your item and give it a fitting name.<br>
 In this case, I will name my example container class `ExampleCustomizationItemContainer`.
 
 ### 2.3.1. The Item Identifier
@@ -368,7 +368,7 @@ public ExampleCustomizationItemContainer() {
 ```
 
 ### 2.3.2. The Instance Builders
-The item container is used to build instances of your [CustomizationItem](https://github.com/Keksuccino/FancyMenu/blob/forge-1.17/src/main/java/de/keksuccino/fancymenu/api/item/CustomizationItem.java) subclass and your [LayoutEditorElement](https://github.com/Keksuccino/FancyMenu/blob/forge-1.17/src/main/java/de/keksuccino/fancymenu/api/item/LayoutEditorElement.java) subclass.<br>
+The item container is used to build instances of your [CustomizationItem](https://github.com/Keksuccino/Spiffy-HUD/blob/forge-1.18/src/main/java/de/keksuccino/spiffyhud/api/item/v2/CustomizationItem.java) subclass and your [LayoutEditorElement](https://github.com/Keksuccino/Spiffy-HUD/blob/forge-1.18/src/main/java/de/keksuccino/spiffyhud/api/item/v2/LayoutEditorElement.java) subclass.<br>
 You need to set up the builder methods so the container can construct instances of your subclasses.
 
 ```java
@@ -400,7 +400,7 @@ public LayoutEditorElement constructEditorElementInstance(CustomizationItem item
 
 ### 2.3.4. The Display Name
 You need to set a display name for your item.<br>
-This display name is used in the [layout editor](./24x-Layout-Editor).
+This display name is used in the [layout editor](./Layout-Editor).
 
 The method allows you to localize the display name.
 
@@ -412,7 +412,7 @@ public String getDisplayName() {
 ```
 
 ### 2.3.5. The Description
-The description of your item is displayed when hovering over the button to add a new item of this type in the [layout editor](./24x-Layout-Editor).
+The description of your item is displayed when hovering over the button to add a new item of this type in the [layout editor](./Layout-Editor).
 
 ```java
 @Override
@@ -425,16 +425,16 @@ public String[] getDescription() {
 ```
 
 ### 2.3.6. Full Example
-Here is a full working [CustomizationItemContainer](https://github.com/Keksuccino/FancyMenu/blob/forge-1.17/src/main/java/de/keksuccino/fancymenu/api/item/CustomizationItemContainer.java) example.
+Here is a full working [CustomizationItemContainer](https://github.com/Keksuccino/Spiffy-HUD/blob/forge-1.18/src/main/java/de/keksuccino/spiffyhud/api/item/v2/CustomizationItemContainer.java) example.
 
 ```java
-package de.keksuccino.fancymenu.api.item.example;
+package de.keksuccino.spiffyhud.api.item.v2.example;
 
-import de.keksuccino.fancymenu.api.item.CustomizationItem;
-import de.keksuccino.fancymenu.api.item.CustomizationItemContainer;
-import de.keksuccino.fancymenu.api.item.LayoutEditorElement;
-import de.keksuccino.fancymenu.menu.fancy.helper.layoutcreator.LayoutEditorScreen;
 import de.keksuccino.konkrete.properties.PropertiesSection;
+import de.keksuccino.spiffyhud.api.item.v2.CustomizationItem;
+import de.keksuccino.spiffyhud.api.item.v2.CustomizationItemContainer;
+import de.keksuccino.spiffyhud.api.item.v2.LayoutEditorElement;
+import de.keksuccino.spiffyhud.customization.helper.editor.LayoutEditorScreen;
 
 //This needs to be registered to the CustomizationItemRegistry at mod init
 public class ExampleCustomizationItemContainer extends CustomizationItemContainer {
@@ -482,27 +482,27 @@ public class ExampleCustomizationItemContainer extends CustomizationItemContaine
 ## 2.4. Registering The Container
 You're almost done! Just one last, important step.
 
-FancyMenu needs to know about your custom item, so you need to register your [CustomizationItemContainer](https://github.com/Keksuccino/FancyMenu/blob/forge-1.17/src/main/java/de/keksuccino/fancymenu/api/item/CustomizationItemContainer.java) to the [CustomizationItemRegistery](https://github.com/Keksuccino/FancyMenu/blob/forge-1.17/src/main/java/de/keksuccino/fancymenu/api/item/CustomizationItemRegistry.java) when your extension mod gets initialized.
+Spiffy HUD needs to know about your custom item, so you need to register your [CustomizationItemContainer](https://github.com/Keksuccino/Spiffy-HUD/blob/forge-1.18/src/main/java/de/keksuccino/spiffyhud/api/item/v2/CustomizationItemContainer.java) to the [CustomizationItemRegistery](https://github.com/Keksuccino/Spiffy-HUD/blob/forge-1.18/src/main/java/de/keksuccino/spiffyhud/api/item/v2/CustomizationItemRegistry.java) when your extension mod gets initialized.
 
 ```java
-package de.keksuccino.fancymenu;
+package de.keksuccino.extension;
 
 import net.minecraftforge.fml.common.Mod;
-import de.keksuccino.fancymenu.api.item.CustomizationItemRegistry;
+import de.keksuccino.spiffyhud.api.item.v2.CustomizationItemRegistry;
 
 @Mod("modid")
 public class ExampleModMainClass {
 	
-	public ExampleModMainClass() {
-		try {
+   public ExampleModMainClass() {
+      try {
 			
-            //Register your CustomizationItemContainer to the CustomizationItemRegistry at mod init.
-            CustomizationItemRegistry.registerItem(new ExampleCustomizationItemContainer());
+         //Register your CustomizationItemContainer to the CustomizationItemRegistry at mod init.
+         CustomizationItemRegistry.registerItem(new ExampleCustomizationItemContainer());
 	    	
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-	}
+      } catch (Exception e) {
+         e.printStackTrace();
+      }
+   }
 
 }
 ```
