@@ -2,7 +2,7 @@
 The Spiffy HUD API allows you to add your own custom elements via an extension mod, so you can use them in layouts.
 
 # 1. Preparing Your Workspace
-To prepare your workspace for the Spiffy HUD API, please take a look at the [Prepare Workspace](./api-prepare-workspace) wiki page.
+To prepare your workspace for the Spiffy HUD API, please take a look at the [Prepare Workspace](./%5BAPI%5D-Prepare-Workspace) wiki page.
 
 # 2. Adding New Elements
 Every custom element (or **item**, as elements are called internally) needs to be wrapped into a [CustomizationItemContainer](https://github.com/Keksuccino/FancyMenu/blob/forge-1.17/src/main/java/de/keksuccino/fancymenu/api/item/CustomizationItemContainer.java).<br>
