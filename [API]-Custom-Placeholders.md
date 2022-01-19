@@ -105,9 +105,9 @@ public String replacePlaceholders(String rawIn) {
 This is a full working [PlaceholderTextContainer](https://github.com/Keksuccino/Spiffy-HUD/blob/forge-1.18/src/main/java/de/keksuccino/spiffyhud/api/placeholder/PlaceholderTextContainer.java) example.
 
 ```java
-package de.keksuccino.fancymenu.api.placeholder.example;
+package de.keksuccino.spiffyhud.api.placeholder.example;
 
-import de.keksuccino.fancymenu.api.placeholder.PlaceholderTextContainer;
+import de.keksuccino.spiffyhud.api.placeholder.PlaceholderTextContainer;
 
 //This needs to be registered to the PlaceholderTextRegistry at mod init
 public class ExamplePlaceholderTextContainer extends PlaceholderTextContainer {
@@ -159,7 +159,7 @@ Your placeholder class is ready to use now, so you should tell FancyMenu about i
 The last step you need to do is to register your [PlaceholderTextContainer](https://github.com/Keksuccino/Spiffy-HUD/blob/forge-1.18/src/main/java/de/keksuccino/spiffyhud/api/placeholder/PlaceholderTextContainer.java) to the [PlaceholderTextRegistry](https://github.com/Keksuccino/Spiffy-HUD/blob/forge-1.18/src/main/java/de/keksuccino/spiffyhud/api/placeholder/PlaceholderTextRegistry.java) when your extension mod is getting initialized.
 
 ```java
-package de.keksuccino.spiffyhud;
+package de.keksuccino.extension;
 
 import net.minecraftforge.fml.common.Mod;
 import de.keksuccino.spiffyhud.api.placeholder.PlaceholderTextRegistry;
