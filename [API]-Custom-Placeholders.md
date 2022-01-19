@@ -169,7 +169,7 @@ public class ExampleModMainClass {
       try {
 			
          //Register your PlaceholderTextContainer to the PlaceholderTextRegistry at mod init.
-            PlaceholderTextRegistry.registerPlaceholder(new ExamplePlaceholderTextContainer());
+         PlaceholderTextRegistry.registerPlaceholder(new ExamplePlaceholderTextContainer());
 	    	
       } catch (Exception e) {
          e.printStackTrace();
