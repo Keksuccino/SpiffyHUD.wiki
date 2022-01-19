@@ -2,7 +2,7 @@
 The Spiffy HUD API allows you to add your own custom text placeholders via an extension mod, so you can use them in text elements.
 
 # 1. Preparing Your Workspace
-To prepare your workspace for the Spiffy HUD API, please take a look at the [Prepare Workspace](./prepare-workspace) wiki page.
+To prepare your workspace for the Spiffy HUD API, please take a look at the [Prepare Workspace](./%5BAPI%5D-Prepare-Workspace) wiki page.
 
 # 2. Adding New Placeholders
 Every custom placeholder needs to be wrapped into a [PlaceholderTextContainer](https://github.com/Keksuccino/Spiffy-HUD/blob/forge-1.18/src/main/java/de/keksuccino/spiffyhud/api/placeholder/PlaceholderTextContainer.java).<br>
