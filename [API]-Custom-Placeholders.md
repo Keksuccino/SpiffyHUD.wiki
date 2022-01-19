@@ -7,16 +7,16 @@ The Spiffy HUD API allows you to add your own custom text placeholders via an ex
 To prepare your workspace for the Spiffy HUD API, please take a look at the [Prepare Workspace](./prepare-workspace) wiki page.
 
 # 2. Adding New Placeholders
-Every custom placeholder needs to be wrapped into a [PlaceholderTextContainer](https://github.com/Keksuccino/FancyMenu/blob/forge-1.17/src/main/java/de/keksuccino/fancymenu/api/placeholder/PlaceholderTextContainer.java).<br>
-This container needs to be registered to the [PlaceholderTextRegistry](https://github.com/Keksuccino/FancyMenu/blob/forge-1.17/src/main/java/de/keksuccino/fancymenu/api/placeholder/PlaceholderTextRegistry.java).
+Every custom placeholder needs to be wrapped into a [PlaceholderTextContainer](https://github.com/Keksuccino/Spiffy-HUD/blob/forge-1.18/src/main/java/de/keksuccino/spiffyhud/api/placeholder/PlaceholderTextContainer.java).<br>
+This container needs to be registered to the [PlaceholderTextRegistry](https://github.com/Keksuccino/Spiffy-HUD/blob/forge-1.18/src/main/java/de/keksuccino/spiffyhud/api/placeholder/PlaceholderTextRegistry.java).
 
 ## 2.1. Creating the Container
-You only need one class for a custom placeholder and that's [PlaceholderTextContainer](https://github.com/Keksuccino/FancyMenu/blob/forge-1.17/src/main/java/de/keksuccino/fancymenu/api/placeholder/PlaceholderTextContainer.java).<br>
+You only need one class for a custom placeholder and that's [PlaceholderTextContainer](https://github.com/Keksuccino/Spiffy-HUD/blob/forge-1.18/src/main/java/de/keksuccino/spiffyhud/api/placeholder/PlaceholderTextContainer.java).<br>
 This class provides the actual value and other important things of your placeholder.
 
 Spiffy HUD will get the current value of the container every tick, so you can update its content.
 
-Create a subclass of [PlaceholderTextContainer](https://github.com/Keksuccino/FancyMenu/blob/forge-1.17/src/main/java/de/keksuccino/fancymenu/api/placeholder/PlaceholderTextContainer.java) for your placeholder and give it a fitting name.<br>
+Create a subclass of [PlaceholderTextContainer](https://github.com/Keksuccino/Spiffy-HUD/blob/forge-1.18/src/main/java/de/keksuccino/spiffyhud/api/placeholder/PlaceholderTextContainer.java) for your placeholder and give it a fitting name.<br>
 In this case, I will name my example class `ExamplePlaceholderTextContainer`.
 
 ### 2.1.1. The Placeholder Identifier
@@ -102,7 +102,7 @@ public String replacePlaceholders(String rawIn) {
 ```
 
 ### 2.1.7 Full Example
-This is a full working [PlaceholderTextContainer](https://github.com/Keksuccino/FancyMenu/blob/forge-1.17/src/main/java/de/keksuccino/fancymenu/api/placeholder/PlaceholderTextContainer.java) example.
+This is a full working [PlaceholderTextContainer](https://github.com/Keksuccino/Spiffy-HUD/blob/forge-1.18/src/main/java/de/keksuccino/spiffyhud/api/placeholder/PlaceholderTextContainer.java) example.
 
 ```java
 package de.keksuccino.fancymenu.api.placeholder.example;
@@ -156,7 +156,7 @@ public class ExamplePlaceholderTextContainer extends PlaceholderTextContainer {
 ## 2.2. Registering the Container
 Your placeholder class is ready to use now, so you should tell FancyMenu about its existence.
 
-The last step you need to do is to register your [PlaceholderTextContainer](https://github.com/Keksuccino/FancyMenu/blob/forge-1.17/src/main/java/de/keksuccino/fancymenu/api/placeholder/PlaceholderTextContainer.java) to the [PlaceholderTextRegistry](https://github.com/Keksuccino/FancyMenu/blob/forge-1.17/src/main/java/de/keksuccino/fancymenu/api/placeholder/PlaceholderTextRegistry.java) when your extension mod is getting initialized.
+The last step you need to do is to register your [PlaceholderTextContainer](https://github.com/Keksuccino/Spiffy-HUD/blob/forge-1.18/src/main/java/de/keksuccino/spiffyhud/api/placeholder/PlaceholderTextContainer.java) to the [PlaceholderTextRegistry](https://github.com/Keksuccino/Spiffy-HUD/blob/forge-1.18/src/main/java/de/keksuccino/spiffyhud/api/placeholder/PlaceholderTextRegistry.java) when your extension mod is getting initialized.
 
 ```java
 package de.keksuccino.spiffyhud;
