@@ -1,9 +1,9 @@
 ## List of Incompatible Mods
 
-The following mods are known as incompatible with FancyHud.
+The following mods are known as incompatible with SpiffyHUD.
 
-If you’ve found an incompatible mod which isn’t already in the list, please report it to me via [Discord](http://discord.keksuccino.de) or by [opening an issue ticket](https://github.com/Keksuccino/FancyHud/issues).
+If you’ve found an incompatible mod which isn’t already in the list, please report it to me by [opening an issue ticket](https://github.com/Keksuccino/FancyHud/issues). Thank you very much!
 
-### [FORGE] Incompatible Mods:
+### Incompatible Mods:
 
-- Currently there are no mods reported as incompatible with FH
+- Currently there are no mods reported as incompatible with SpiffyHUD
