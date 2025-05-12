@@ -4,22 +4,6 @@ Placeholders are dynamic text elements that display real-time information about 
 
 By leveraging both FancyMenu's existing placeholders and SpiffyHUD's additional offerings, you can create highly dynamic and informative HUD layouts that respond to various game conditions and player states. SpiffyHUD's placeholders are designed specifically to enhance your in-game HUD customization experience.
 
-# How to Use Placeholders
-
-Placeholders in SpiffyHUD use a JSON-like format:
-
-For placeholders without parameters:
-```
-{"placeholder":"placeholder_id"}
-```
-
-For placeholders with parameters:
-```
-{"placeholder":"placeholder_id","values":{"param_name":"value"}}
-```
-
-These can be inserted into any text-based HUD element to display dynamic content.
-
 # Available Placeholders
 
 ## Camera Related
