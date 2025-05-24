@@ -81,13 +81,14 @@ By leveraging both FancyMenu's existing placeholders and SpiffyHUD's additional 
 - `slot` (required): The inventory slot ID to check
 - `ignore_spectator` (optional): Set to "true" to ignore Spectator GUI slots in Spectator mode
 
-**Description**: Gets the display name of an item in a specific inventory slot.  
-**Example Output**: `"Diamond Sword"`, `"Enchanted Golden Apple"`  
+**Description**: Gets the display name of an item in a specific inventory slot. Returns the display name in Minecraft's JSON text component format.
+**Example Output**: `{"text":"Iron Helmet","color":"gray"}`  
 **Usage Example**: `Hotbar 1: {"placeholder":"slot_item_display_name","values":{"slot":"0"}}`  
 **Usage with multiple parameters**: `Hotbar 1: {"placeholder":"slot_item_display_name","values":{"slot":"0","ignore_spectator":"true"}}`  
 **Notes**: 
 - Slot IDs are explained in detail in the Slot ID Help screen within the mod
 - Common slots: 0-8 (hotbar), 36-39 (armor), 40 (offhand)
+- Normal Text elements can't parse JSON text components. You need to use a **Single-Line Text** element for parsing the component. Make sure to put only the placeholder in the content of the Single-Line Text element for parsing it.
 
 ## Game UI Related
 
