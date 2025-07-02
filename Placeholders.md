@@ -113,27 +113,6 @@ By leveraging both FancyMenu's existing placeholders and SpiffyHUD's additional 
 **Usage Example**: `Item Display Time: {"placeholder":"highlighted_item_time"}`  
 **Notes**: Useful for creating custom item highlight displays with precise timing.
 
-## Advanced Data Access
-
-### Player NBT Data
-**Identifier**: `player_nbt_data`  
-**Parameters**:
-- `path` (required): The NBT data path to access
-- `refresh_cooldown` (optional): Controls how often the placeholder should update its NBT data cache (in ticks)
-
-**Description**: Gets an NBT data value from the player using NBT data paths.  
-**Example Output**: Various data types depending on the path specified  
-**Usage Examples**:
-- `Health: {"placeholder":"player_nbt_data","values":{"path":"Health"}}`
-- `Food Level: {"placeholder":"player_nbt_data","values":{"path":"foodLevel"}}`
-- `XP: {"placeholder":"player_nbt_data","values":{"path":"XpLevel"}}`
-- `With refresh: {"placeholder":"player_nbt_data","values":{"path":"Health","refresh_cooldown":"20"}}`
-
-**Notes**: 
-- To see a complete list of all NBT data paths, add a "Player NBT Helper" element to your layout
-- The refresh_cooldown parameter can help optimize performance for values that don't change frequently
-- Example with refresh_cooldown of 20 ticks (1 second) reduces update frequency for better performance
-
 # Usage Tips
 
 1. **Formatting Numbers**: Many placeholders return decimal values that may have many digits. Consider using a text formatter to limit decimal places.
