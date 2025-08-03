@@ -9,6 +9,6 @@ To customize the HUD, just click on the big button in the top-left corner, right
 
 <img width="766" alt="Screenshot_1" src="https://github.com/user-attachments/assets/a7957858-a406-4059-8710-257a656bc71c" />
 
-<br>
+<br><br>
 
 You will then see an empty screen with just the world — and the HUD — visible, which is not a bug. Spiffy is a HUD customization mod, that’s why you only see the HUD. The only other thing you should see is FancyMenu's customization menu bar at the top. Spiffy makes FancyMenu think the HUD is a normal GUI screen, so you can customize the HUD now like a normal screen, which means you click on **menu bar -> Customization** and create a new layout **for the current screen**.
