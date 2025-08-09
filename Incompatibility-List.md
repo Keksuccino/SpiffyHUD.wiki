@@ -7,4 +7,4 @@ Thank you very much!
 
 ### Incompatible Mods:
 
-- Currently there are no mods reported as incompatible with SpiffyHUD
+- [Gnetum](https://www.curseforge.com/minecraft/mc-mods/gnetum) (Breaks HUD customization -- Vanilla elements can't be removed)
