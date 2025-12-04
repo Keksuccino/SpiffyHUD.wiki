@@ -85,11 +85,8 @@ Area-based remover that hides any HUD content rendered beneath its bounds. Usefu
 
 *   **Use Cases:**
     *   Delete parts of third-party HUDs without disabling the mods that add them.
-    *   Trim vanilla bars when replacing them with custom Spiffy elements.
-    *   Mask overlapping UI during screenshots or machinima.
 *   **Key Features:**
     *   Any HUD fragment fully covered by the eraser disappears; partial coverage keeps it visible.
-    *   Stack multiple erasers to carve complex shapes.
     *   Independent of element type—affects vanilla and modded overlays alike.
 
 ## Compass
@@ -194,7 +191,6 @@ Recreates the vanilla heart bar for the player.
 *   **Use Cases:**
     *   Relocate default hearts without changing their look.
     *   Keep hardcore-style hearts while using custom HUD layouts.
-    *   Combine with erasers to hide the original bar and show this one elsewhere.
 *   **Key Features:**
     *   Vanilla heart rendering including absorption, poison, wither, and hardcore variants.
     *   Sticky anchoring by default to mirror vanilla behavior.
@@ -206,7 +202,6 @@ Recreates the standard hunger bar.
 *   **Use Cases:**
     *   Move hunger to a new column beside custom health displays.
     *   Keep vanilla visuals for players who prefer familiar cues.
-    *   Use in HUD presets that hide the default bar with an eraser.
 *   **Key Features:**
     *   Vanilla food icons with saturation “hungry” states and flashing at low food.
     *   Sticky anchoring for easy bottom alignment.
@@ -254,7 +249,6 @@ Recreates the default mount heart bar.
 *   **Use Cases:**
     *   Move horse/strider health to a clearer spot when riding.
     *   Keep vanilla hearts for mounts while using custom player health visuals.
-    *   Hide the original with an eraser and place this variant inside a unified HUD frame.
 *   **Key Features:**
     *   Vanilla mount heart rendering with correct row splits for large health pools.
     *   Sticky anchoring for familiar positioning.
