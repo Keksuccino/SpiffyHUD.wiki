@@ -69,7 +69,7 @@ Utility element that exposes every NBT path of the client player for use with pl
     *   Pairs with FancyMenu’s “Get NBT Data” placeholders.
 
 ## Overlay Remover
-Removes built-in screen overlays such as pumpkin blur, portal wobble, powder snow frost, spyglass vignette, and the world-border vignette.
+Removes built-in screen overlays such as pumpkin head overlay, portal overlay, powder snow frost overlay, spyglass overlay, and the world-border vignette.
 
 *   **Use Cases:**
     *   Clean screenshots or cinematic recordings without swapping resource packs.
